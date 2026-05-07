@@ -24,6 +24,7 @@ export interface Property {
   sellerName?: string;
   sellerPhone?: string;
   sellerTelegram?: string;
+  amenities?: string[]; // e.g. ["wifi", "cctv", "gas", "water", "electricity"]
   createdAt: number;
 }
 
@@ -116,6 +117,16 @@ export function PropertyProvider({ children }: { children: ReactNode }) {
           price: "110 mln so'm",
           image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNXyKMzyEQPeK7o_TUyOZ19I_-2pGfvvWbTWNALvnQYw&s=10",
           images: ["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNXyKMzyEQPeK7o_TUyOZ19I_-2pGfvvWbTWNALvnQYw&s=10"]
+        };
+      }
+
+      if (p.price.includes("150") && p.location.includes("G'uzor")) {
+        return {
+          ...p,
+          title: "G'uzor tumanida shinam 7 xonali hovli",
+          location: "G'uzor tumani, Markaz",
+          image: "https://frankfurt.apollo.olxcdn.com/v1/files/nr0kqeezyxd71-UZ/image;s=1280x960",
+          images: ["https://frankfurt.apollo.olxcdn.com/v1/files/nr0kqeezyxd71-UZ/image;s=1280x960"]
         };
       }
 

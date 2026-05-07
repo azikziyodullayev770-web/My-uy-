@@ -84,45 +84,47 @@ export function PropertyCard({
         <div className="absolute bottom-0 left-0 right-0 h-1/2 bg-gradient-to-t from-slate-950 to-transparent opacity-80" />
       </div>
 
-      <div className="p-4 space-y-4">
-        <div className="space-y-1">
-          <h3 className="text-sm font-bold text-foreground/90 truncate mb-1">
+      <div className="p-3.5 space-y-3">
+        <div className="space-y-0.5">
+          <h3 className="text-[13px] font-bold text-foreground/90 truncate leading-tight">
             {title || `${rooms ? rooms + ' xonali ' : ''}${location}`}
           </h3>
-          <div className="flex items-baseline gap-1">
-            <span className="text-2xl font-black text-foreground tracking-tight">{price}</span>
-            <span className="text-cyan-400 text-xs font-bold uppercase tracking-wider italic">{t("common.kelishiladi")}</span>
+          <div className="flex items-center justify-between">
+            <span className="text-xl font-black text-foreground tracking-tight leading-none">{price}</span>
+            <span className="text-cyan-400 text-[9px] font-bold uppercase tracking-wider italic bg-cyan-400/5 px-1.5 py-0.5 rounded-md border border-cyan-400/10">
+              {t("common.kelishiladi")}
+            </span>
           </div>
-          <div className="flex items-center gap-1.5 text-muted-foreground text-sm">
-            <MapPin className="h-3.5 w-3.5 text-cyan-500/70" />
+          <div className="flex items-center gap-1 text-muted-foreground text-[11px] pt-1">
+            <MapPin className="h-3 w-3 text-cyan-500/70 shrink-0" />
             <span className="truncate">{location}</span>
           </div>
         </div>
 
-        <div className="flex items-center justify-between pt-2 border-t border-black/5 dark:border-white/5">
+        <div className="flex items-center justify-between pt-2.5 border-t border-black/5 dark:border-white/5">
           <div className="flex gap-4">
             {rooms && (
               <div className="flex flex-col">
-                <span className="text-[10px] text-slate-500 uppercase font-bold tracking-tighter">{t("common.rooms")}</span>
-                <div className="flex items-center gap-1.5">
-                  <Bed className="h-4 w-4 text-foreground/60" />
-                  <span className="text-foreground font-medium">{rooms} {t("common.rooms").toLowerCase()}</span>
+                <span className="text-[8px] text-slate-500 uppercase font-black tracking-widest leading-none mb-1">{t("common.rooms")}</span>
+                <div className="flex items-center gap-1">
+                  <Bed className="h-3.5 w-3.5 text-cyan-400" />
+                  <span className="text-foreground font-bold text-xs">{rooms}</span>
                 </div>
               </div>
             )}
             {size && (
               <div className="flex flex-col">
-                <span className="text-[10px] text-slate-500 uppercase font-bold tracking-tighter">{t("common.size")}</span>
-                <div className="flex items-center gap-1.5">
-                  <Maximize className="h-4 w-4 text-foreground/60" />
-                  <span className="text-foreground font-medium">{size} m²</span>
+                <span className="text-[8px] text-slate-500 uppercase font-black tracking-widest leading-none mb-1">{t("common.size")}</span>
+                <div className="flex items-center gap-1">
+                  <Maximize className="h-3.5 w-3.5 text-cyan-400" />
+                  <span className="text-foreground font-bold text-xs">{size} m²</span>
                 </div>
               </div>
             )}
           </div>
           
-          <div className="h-8 w-8 rounded-full bg-black/5 dark:bg-white/5 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-            <ArrowRight className="w-4 h-4 text-cyan-400" />
+          <div className="h-7 w-7 rounded-full bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center group-hover:bg-cyan-500 group-hover:text-black transition-all">
+            <ArrowRight className="w-3.5 h-3.5" />
           </div>
         </div>
       </div>

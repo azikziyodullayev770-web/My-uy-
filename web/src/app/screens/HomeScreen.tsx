@@ -136,10 +136,11 @@ export function HomeScreen({ onNavigate }: HomeScreenProps) {
                 {t("common.all")}
               </button>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            <div className="flex gap-4 overflow-x-auto pb-6 pt-2 no-scrollbar -mx-6 px-6 snap-x snap-mandatory">
               {topListings.map((property, index) => (
                 <motion.div
                   key={property.id}
+                  className="min-w-[240px] sm:min-w-[280px] snap-center"
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: 0.05 * index }}
@@ -166,10 +167,11 @@ export function HomeScreen({ onNavigate }: HomeScreenProps) {
             <div className="w-1.5 h-6 bg-slate-700 rounded-full" />
             <h2 className="text-lg font-bold text-foreground tracking-tight">{t("home.newListings")}</h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
             {newListings.map((property, index) => (
               <motion.div
                 key={property.id}
+                className="w-full"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.05 * index }}

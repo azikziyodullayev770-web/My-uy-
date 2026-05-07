@@ -22,7 +22,8 @@ export const qashqadaryoListings: any[] = [
     "description": "Kitob shahrining eng markazida joylashgan premium hovli. Barcha sharoitlar mavjud, yevro ta'mirlangan.",
     "sellerName": "Qashqadaryo Uy Bozori",
     "sellerPhone": "+998 90 000 00 00",
-    "sellerTelegram": "@uybozori_admin1",
+    "sellerTelegram": "@Anonymus077",
+    "amenities": ["wifi", "cctv", "gas", "water", "electricity", "heating", "parking", "furniture", "tv", "ac"],
     "createdAt": Date.now()
   },
   {
@@ -46,7 +47,8 @@ export const qashqadaryoListings: any[] = [
     "description": "Qarshi shahrida joylashgan juda katta hovli. Katta oilalar uchun juda mos keladi.",
     "sellerName": "Qashqadaryo Uy Bozori",
     "sellerPhone": "+998 90 000 00 00",
-    "sellerTelegram": "@uybozori_admin1",
+    "sellerTelegram": "@Anonymus077",
+    "amenities": ["gas", "water", "electricity", "parking"],
     "createdAt": Date.now() - 3600000
   },
   {
@@ -70,7 +72,8 @@ export const qashqadaryoListings: any[] = [
     "description": "Uy judayam pishiq qurilgan bo'lib, hovlisida mevali daraxtlari bor. Atrofda maktab, bog'cha va bozor piyoda yetib borish masofasida joylashgan.",
     "sellerName": "Qashqadaryo Uy Bozori",
     "sellerPhone": "+998 90 000 00 00",
-    "sellerTelegram": "@uybozori_admin1",
+    "sellerTelegram": "@Anonymus077",
+    "amenities": ["wifi", "gas", "water", "electricity", "heating", "furniture"],
     "createdAt": Date.now() - 86400000 * 1
   },
   {
@@ -94,7 +97,8 @@ export const qashqadaryoListings: any[] = [
     "description": "Barcha qulayliklarga ega, ichki bezaklari yuqori sifatli materiallardan ishlangan. Yashash uchun to'liq tayyor, ko'chib kirish va yashash mumkin.",
     "sellerName": "Qashqadaryo Uy Bozori",
     "sellerPhone": "+998 90 000 00 00",
-    "sellerTelegram": "@uybozori_admin1",
+    "sellerTelegram": "@Anonymus077",
+    "amenities": ["wifi", "cctv", "gas", "water", "electricity", "ac"],
     "createdAt": Date.now() - 86400000 * 2
   },
   {
@@ -118,7 +122,7 @@ export const qashqadaryoListings: any[] = [
     "description": "Qo'shnilar judayam yaxshi va mahalla tinch osoyishta. Qishda issiq, yozda salqin bo'ladigan ajoyib uy, avtomobil uchun garaj ham mavjud.",
     "sellerName": "Qashqadaryo Uy Bozori",
     "sellerPhone": "+998 90 000 00 00",
-    "sellerTelegram": "@uybozori_admin1",
+    "sellerTelegram": "@Anonymus077",
     "createdAt": Date.now() - 86400000 * 3
   },
   {
@@ -142,7 +146,32 @@ export const qashqadaryoListings: any[] = [
     "description": "Uy zudlik bilan chet elga ketayotganlik sababli arzon narxda sotilyapti. Suv, gaz, svet doimiy, muammo yo'q.",
     "sellerName": "Qashqadaryo Uy Bozori",
     "sellerPhone": "+998 90 000 00 00",
-    "sellerTelegram": "@uybozori_admin1",
+    "sellerTelegram": "@Anonymus077",
     "createdAt": Date.now() - 86400000 * 4
+  },
+  {
+    "id": 1053,
+    "userId": "demo-seller-qashqadaryo",
+    "slug": "guzor-tumanida-shinam-7-xonali-hovli",
+    "image": "https://frankfurt.apollo.olxcdn.com/v1/files/nr0kqeezyxd71-UZ/image;s=1280x960",
+    "images": ["https://frankfurt.apollo.olxcdn.com/v1/files/nr0kqeezyxd71-UZ/image;s=1280x960"],
+    "title": "G'uzor tumanida shinam 7 xonali hovli",
+    "price": "150 mln so'm",
+    "currency": "UZS",
+    "location": "G'uzor tumani, Markaz",
+    "region": "Qashqadaryo",
+    "district": "G'uzor",
+    "address": "Markaz",
+    "rooms": 7,
+    "size": 146,
+    "type": "sale",
+    "propertyType": "house",
+    "status": "approved",
+    "description": "G'uzor tumanida joylashgan juda shinam va keng hovli. Barcha sharoitlar mavjud, mahalla tinch.",
+    "sellerName": "Qashqadaryo Uy Bozori",
+    "sellerPhone": "+998 90 000 00 00",
+    "sellerTelegram": "@Anonymus077",
+    "amenities": ["gas", "water", "electricity", "parking"],
+    "createdAt": Date.now() - 3600000 * 5
   }
 ];

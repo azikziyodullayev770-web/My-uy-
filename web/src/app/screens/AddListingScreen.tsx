@@ -1,4 +1,4 @@
-﻿import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
 import { 
   ArrowLeft, MapPin, DollarSign, Phone, AlertCircle, Info, 
   Maximize, Bed, Star, CheckCircle2, CreditCard, Loader2, 
@@ -45,6 +45,7 @@ export function AddListingScreen({ onBack, onSubmit, editProperty }: AddListingS
     size: editProperty?.size.toString() || "",
     isTop: editProperty?.isTop || false,
     images: editProperty?.images || [] as string[],
+    amenities: editProperty?.amenities || [] as string[],
     status: editProperty?.status || "pending" as any,
   });
   
@@ -184,6 +185,7 @@ export function AddListingScreen({ onBack, onSubmit, editProperty }: AddListingS
         sellerName: formData.sellerName || user?.displayName || "Foydalanuvchi",
         sellerPhone: formData.phone,
         sellerTelegram: formData.telegram,
+        amenities: formData.amenities,
       };
 
       if (editProperty) {
@@ -425,6 +427,46 @@ export function AddListingScreen({ onBack, onSubmit, editProperty }: AddListingS
                     className="w-full h-16 pl-14 pr-6 rounded-3xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 text-foreground font-bold outline-none focus:border-cyan-500/50 transition-all placeholder:text-slate-600"
                   />
                 </div>
+
+                <section className="space-y-4 pt-4">
+                  <h3 className="text-[11px] font-black text-slate-500 uppercase tracking-[0.2em] px-1">Qulayliklar (Amenities)</h3>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    {[
+                      { id: "wifi", label: "WiFi", icon: "🌐" },
+                      { id: "cctv", label: "Kamera", icon: "📹" },
+                      { id: "gas", label: "Gaz", icon: "🔥" },
+                      { id: "water", label: "Suv", icon: "💧" },
+                      { id: "electricity", label: "Svet", icon: "⚡" },
+                      { id: "heating", label: "Isitish", icon: "🌡️" },
+                      { id: "parking", label: "Turargoh", icon: "🅿️" },
+                      { id: "furniture", label: "Mebel", icon: "🛋️" },
+                      { id: "tv", label: "TV", icon: "📺" },
+                      { id: "ac", label: "Konditsioner", icon: "❄️" },
+                    ].map((amenity) => {
+                      const isSelected = formData.amenities.includes(amenity.id);
+                      return (
+                        <button
+                          key={amenity.id}
+                          type="button"
+                          onClick={() => {
+                            const newAmenities = isSelected
+                              ? formData.amenities.filter(a => a !== amenity.id)
+                              : [...formData.amenities, amenity.id];
+                            setFormData({ ...formData, amenities: newAmenities });
+                          }}
+                          className={`flex items-center gap-3 p-3 rounded-2xl border transition-all ${
+                            isSelected 
+                              ? "bg-cyan-500/10 border-cyan-500 text-cyan-400 font-bold" 
+                              : "bg-black/5 dark:bg-white/5 border-black/5 dark:border-white/5 text-slate-500"
+                          }`}
+                        >
+                          <span className="text-lg">{amenity.icon}</span>
+                          <span className="text-[10px] uppercase tracking-wider">{amenity.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </section>
               </div>
             </motion.div>
           )}

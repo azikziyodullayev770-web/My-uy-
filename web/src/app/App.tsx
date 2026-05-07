@@ -200,7 +200,7 @@ function AppContent() {
         <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-purple-500 rounded-full blur-[120px]" />
       </div>
 
-      <div className="relative h-full w-full max-w-[430px] bg-background shadow-[0_0_100px_rgba(0,0,0,0.5)] md:ring-1 md:ring-white/10 md:rounded-[3rem] overflow-hidden flex flex-col transition-all duration-500 ease-in-out">
+      <div className="relative h-full w-full md:h-[calc(100vh-4rem)] md:w-[calc(100vw-4rem)] md:max-w-[1400px] bg-background shadow-[0_0_100px_rgba(0,0,0,0.5)] md:ring-1 md:ring-white/10 md:rounded-[2rem] overflow-hidden flex flex-col transition-all duration-500 ease-in-out">
         
         {/* Main Content Area */}
         <div className="relative flex-1 overflow-hidden">
