@@ -4,22 +4,19 @@
   "private": true,
   "workspaces": [
     "web",
-    "supabase-backend"
+    "supabase-backend",
+    "next-backend"
   ],
   "scripts": {
-    "dev": "concurrently \"npm run dev -w web\" \"npm run dev -w supabase-backend\"",
-    "build": "npm run build -w web && npm run build -w supabase-backend",
-    "lint": "npm run lint -w web && npm run lint -w supabase-backend",
-    "clean": "rimraf node_modules web/node_modules supabase-backend/node_modules web/dist supabase-backend/.next"
+    "dev": "concurrently \"npm run dev -w web\" \"npm run dev -w supabase-backend\" \"npm run dev -w next-backend\"",
+    "build": "npm run build -w web && npm run build -w supabase-backend && npm run build -w next-backend",
+    "lint": "npm run lint -w web && npm run lint -w supabase-backend && npm run lint -w next-backend",
+    "clean": "rimraf node_modules web/node_modules supabase-backend/node_modules next-backend/node_modules web/dist supabase-backend/.next next-backend/.next"
   },
   "devDependencies": {
     "concurrently": "^9.2.1",
     "rimraf": "^6.0.1",
     "typescript": "^5.0.0"
   },
-  "dependencies": {
-    "next": "^16.2.5",
-    "react": "^19.2.6",
-    "react-dom": "^19.2.6"
-  }
+  "dependencies": {}
 }
