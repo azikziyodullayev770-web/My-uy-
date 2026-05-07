@@ -156,6 +156,16 @@ export function PropertyProvider({ children }: { children: ReactNode }) {
     const existingIds = new Set(parsed.map((p) => p.id));
     const missingProperties = COMBINED_PROPERTIES.filter((p) => !existingIds.has(p.id));
     
+    // Remove keraksiz elonlar (Remove any dummy data properties that are no longer in COMBINED_PROPERTIES)
+    const combinedIds = new Set(COMBINED_PROPERTIES.map(p => p.id));
+    parsed = parsed.filter(p => {
+      // If it's our demo seller, only keep it if it's still in the current COMBINED_PROPERTIES
+      if (p.userId === "demo-seller-qashqadaryo") {
+        return combinedIds.has(p.id);
+      }
+      return true;
+    });
+
     const combined = [...parsed, ...missingProperties];
     
     // FINAL DEDUPLICATION: Remove entries with identical price, title, and location in the same region

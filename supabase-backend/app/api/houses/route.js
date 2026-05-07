@@ -1,35 +1,31 @@
-import { supabase } from '@/lib/supabase';
+import { getSupabaseClient, createSupabaseServerClient } from '@/lib/supabase';
 import { houseService } from '@/services/houseService';
 import { sendSuccess, sendError } from '@/utils/response';
 
+export const dynamic = 'force-dynamic';
+
 /**
  * GET /api/houses
- * Lists properties with pagination and filtering.
  */
 export async function GET(req) {
   try {
     const { searchParams } = new URL(req.url);
+    const client = getSupabaseClient();
     
     const filters = {
       limit: parseInt(searchParams.get('limit')) || 10,
       offset: parseInt(searchParams.get('offset')) || 0,
-      minPrice: searchParams.get('minPrice'),
-      maxPrice: searchParams.get('maxPrice'),
-      location: searchParams.get('location'),
-      sortBy: searchParams.get('sortBy')
     };
 
-    const result = await houseService.getPaginatedHouses(supabase, filters);
+    const result = await houseService.getPaginatedHouses(client, filters);
     return sendSuccess(result);
   } catch (error) {
-    console.error('[API Houses GET]:', error.message);
     return sendError(error.message, 'FETCH_HOUSES_FAILED');
   }
 }
 
 /**
  * POST /api/houses
- * Creates a new listing (Owner only).
  */
 export async function POST(req) {
   try {

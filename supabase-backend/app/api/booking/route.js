@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server'
 import { bookingService } from '../../../services/bookingService'
 
+export const dynamic = 'force-dynamic';
+
 /**
  * POST /api/booking
  * Handles new booking requests

@@ -7,22 +7,14 @@
     "supabase-backend"
   ],
   "scripts": {
-    "dev": "concurrently \"cd web && npm run dev\" \"cd supabase-backend && npm run dev\"",
-    "dev:web": "cd web && npm run dev",
-    "dev:backend": "cd supabase-backend && npm run dev",
-    "install:all": "cd web && npm install && cd supabase-backend && npm install",
-    "build:all": "cd web && npm run build && cd supabase-backend && npm run build"
+    "dev": "concurrently \"npm run dev -w web\" \"npm run dev -w supabase-backend\"",
+    "build": "npm run build -w web && npm run build -w supabase-backend",
+    "lint": "npm run lint -w web && npm run lint -w supabase-backend",
+    "clean": "rimraf node_modules web/node_modules supabase-backend/node_modules web/dist supabase-backend/.next"
   },
   "devDependencies": {
     "concurrently": "^9.2.1",
-    "vite": "^8.0.10"
-  },
-  "dependencies": {
-    "@supabase/ssr": "^0.10.2",
-    "@supabase/supabase-js": "^2.105.1",
-    "@vercel/analytics": "^2.0.1",
-    "eslint": "^8.57.1",
-    "next": "^14.2.35",
-    "postcss": "^8.5.10"
+    "rimraf": "^6.0.1",
+    "typescript": "^5.0.0"
   }
 }

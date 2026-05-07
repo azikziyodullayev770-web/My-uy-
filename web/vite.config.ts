@@ -1,10 +1,10 @@
-import { defineConfig } from 'vite'
+import { defineConfig, type PluginOption } from 'vite'
 import path from 'path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 
 
-function figmaAssetResolver() {
+function figmaAssetResolver(): PluginOption {
   return {
     name: 'figma-asset-resolver',
     resolveId(id: string) {
@@ -21,8 +21,8 @@ export default defineConfig({
     figmaAssetResolver(),
     // The React and Tailwind plugins are both required for Make, even if
     // Tailwind is not being actively used – do not remove them
-    react(),
-    tailwindcss(),
+    react() as PluginOption,
+    tailwindcss() as PluginOption,
   ],
   resolve: {
     alias: {
@@ -33,6 +33,18 @@ export default defineConfig({
 
   // File types to support raw imports. Never add .css, .tsx, or .ts files to this.
   assetsInclude: ['**/*.svg', '**/*.csv'],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vendor-react': ['react', 'react-dom', 'react-router'],
+          'vendor-mui': ['@mui/material', '@mui/icons-material', '@emotion/react', '@emotion/styled'],
+          'vendor-utils': ['lucide-react', 'date-fns', 'clsx', 'tailwind-merge'],
+        }
+      }
+    },
+    chunkSizeWarningLimit: 1000,
+  },
   server: {
     allowedHosts: true,
     proxy: {
